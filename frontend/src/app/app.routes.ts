@@ -9,5 +9,6 @@ export const routes: Routes = [
   { path: 'listings', component: ListingList },
   { path: 'profiles', component: WatchProfileList },
   { path: 'profiles/new', component: WatchProfileForm },
+  { path: 'profiles/:id/edit', component: WatchProfileForm },
   { path: 'matches', component: MatchList },
 ];
