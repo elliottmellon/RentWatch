@@ -1,6 +1,6 @@
 <h2>Listings</h2>
 
-@for (listing of listings; track listing.address) {
+@for (listing of listings(); track listing.id) {
   <div>
     <strong>{{ listing.address }}</strong>
     <p>{{ listing.area }} · {{ listing.rooms }} rooms · {{ listing.rent }} kr/month</p>

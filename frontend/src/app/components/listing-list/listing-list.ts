@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { Listing } from '../../models/listing';
 import { ListingService } from '../../services/listing-service';
 
@@ -8,8 +8,14 @@ import { ListingService } from '../../services/listing-service';
   styleUrl: './listing-list.css',
   templateUrl: './listing-list.html',
 })
-export class ListingList {
+export class ListingList implements OnInit {
   private listingService = inject(ListingService);
 
-  listings: Listing[] = this.listingService.getListings();
+  listings = signal<Listing[]>([]);
+
+  ngOnInit() {
+    this.listingService.getListings().subscribe(data => {
+      this.listings.set(data);
+    });
+  }
 }
