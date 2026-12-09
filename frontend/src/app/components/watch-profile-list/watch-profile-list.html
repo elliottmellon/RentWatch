@@ -1,0 +1,16 @@
+<h2>My watch profiles</h2>
+
+<a routerLink="/profiles/new" class="new-button">+ New watch profile</a>
+
+<div class="grid">
+  @for (profile of profiles(); track profile.id) {
+    <div class="card">
+      <h3>{{ profile.area }}</h3>
+      <p class="provider">{{ profile.providerName }}</p>
+      <p>Max {{ profile.maxRent | number }} kr/month · at least {{ profile.minRooms }}
+        {{ profile.minRooms === 1 ? 'room' : 'rooms' }}</p>
+    </div>
+  } @empty {
+    <p>You have no watch profiles yet.</p>
+  }
+</div>

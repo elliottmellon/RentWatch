@@ -1,0 +1,36 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.card p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.provider {
+  color: #52606d;
+}
+
+.new-button {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #1b2a4a;
+  color: white;
+  text-decoration: none;
+}

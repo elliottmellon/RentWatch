@@ -1,8 +1,16 @@
 <h2>Listings</h2>
 
-@for (listing of listings(); track listing.id) {
-  <div>
-    <strong>{{ listing.address }}</strong>
-    <p>{{ listing.area }} · {{ listing.rooms }} rooms · {{ listing.rent }} kr/month</p>
-  </div>
-}
+<div class="grid">
+  @for (listing of listings(); track listing.id) {
+    <div class="card">
+      <span [class]="'status ' + listing.status">{{ listing.status }}</span>
+      <h3>{{ listing.address }}</h3>
+      <p class="area">{{ listing.area }} · {{ listing.providerName }}</p>
+      <p class="details">
+        {{ listing.rooms }} {{ listing.rooms === 1 ? 'room' : 'rooms' }}
+        @if (listing.sizeM2) { · {{ listing.sizeM2 }} m² }
+      </p>
+      <p class="rent">{{ listing.rent | number }} kr/month</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,70 @@
+.card {
+  max-width: 420px;
+  background: white;
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+select, input {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+}
+
+select.ng-invalid.ng-touched, input.ng-invalid.ng-touched {
+  border-color: #d64545;
+}
+
+.error {
+  color: #d64545;
+  font-size: 13px;
+}
+
+.preview {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  background: #eef2ff;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+button {
+  font: inherit;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #1b2a4a;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #cbd2d9;
+  cursor: not-allowed;
+}
+
+.actions a {
+  color: #52606d;
+}

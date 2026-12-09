@@ -1,0 +1,46 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  margin: 8px 0 4px;
+  font-size: 17px;
+}
+
+.area {
+  margin: 0;
+  color: #52606d;
+  font-size: 14px;
+}
+
+.details {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.rent {
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.status {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.available { background: #dcfce7; color: #166534; }
+.reserved  { background: #fef3c7; color: #92400e; }
+.rented    { background: #e5e7eb; color: #4b5563; }

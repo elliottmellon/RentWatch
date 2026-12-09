@@ -1,3 +1,22 @@
-<h1>RentWatch</h1>
-<p>Find your next flat in Copenhagen</p>
-<app-listing-list />
+<header>
+  <a routerLink="/listings" class="logo">
+    <svg     viewBox="0 0 49 40" aria-hidden="true">
+      <polyline points="2.5,22 24.5,2.5 46.5,22" fill="none" stroke="#1b2a4a"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="24.5" cy="28" r="9" fill="none" stroke="#1b2a4a" stroke-width="2.4" />
+      <circle cx="24.5" cy="28" r="3" fill="#e0582c" />
+    </svg>
+    <div>
+      <h1><span class="rent">Rent</span><span class="watch">Watch</span></h1>
+      <div class="tagline">Rental alerts for Copenhagen</div>
+    </div>
+  </a>
+
+  <nav>
+    <a routerLink="/listings" routerLinkActive="active">Listings</a>
+    <a routerLink="/profiles" routerLinkActive="active">My watch profiles</a>
+    <a routerLink="/matches" routerLinkActive="active">My matches</a>
+  </nav>
+</header>
+
+<router-outlet />
