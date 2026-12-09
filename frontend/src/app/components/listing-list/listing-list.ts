@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Listing } from '../../models/listing';
+import { ListingService } from '../../services/listing-service';
 
 @Component({
   imports: [],
@@ -6,11 +8,8 @@ import { Component } from '@angular/core';
   styleUrl: './listing-list.css',
   templateUrl: './listing-list.html',
 })
-export class ListingList {  
-  listings = 
-  [
-    { address: 'Gammel Kongevej 112, 3. tv', area: 'Frederiksberg', rent: 12500, rooms: 2 },
-    { address: 'Nørrebrogade 45, 2. th', area: 'Nørrebro', rent: 9800, rooms: 1 },
-    { address: 'Østerbrogade 88, 4. tv', area: 'Østerbro', rent: 15200, rooms: 3 },
-  ];
+export class ListingList {
+  private listingService = inject(ListingService);
+
+  listings: Listing[] = this.listingService.getListings();
 }
