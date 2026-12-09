@@ -1,2 +1,20 @@
 <h2>My matches</h2>
-<p>Coming soon.</p>
+<p class="intro">Available flats that fit your watch profiles, cheapest first.</p>
+
+<div class="grid">
+  @for (match of matches(); track match.watchProfileId + '-' + match.listingId) {
+    <div class="card">
+      <span class="tag">Matches your {{ match.area }} profile</span>
+      <h3>{{ match.address }}</h3>
+      <p class="details">
+        {{ match.rooms }} {{ match.rooms === 1 ? 'room' : 'rooms' }}
+      </p>
+      <p class="rent">{{ match.rent | number }} kr/month</p>
+      @if (match.url) {
+        <a class="view" [href]="match.url" target="_blank">View listing →</a>
+      }
+    </div>
+  } @empty {
+    <p>No matches yet. <a routerLink="/profiles/new">Create a watch profile</a> to start getting matches.</p>
+  }
+</div>
