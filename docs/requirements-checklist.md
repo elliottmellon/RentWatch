@@ -14,25 +14,25 @@ Every requirement from the Project and Exam Guide, and what in RentWatch covers 
 
 | Done | Requirement | Covered by | Owner |
 |---|---|---|---|
-| ☐ | CRUD for at least two entities | `ListingController` and `WatchProfileController` | Rose and Niklas |
-| ☐ | Correct use of GET, POST, PUT, DELETE | Endpoints in `api-contract.md` | Rose and Niklas |
-| ☐ | Bad data answers `400`, not a crash | Catch `PostgresException` (see `api-contract.md`) | Rose and Niklas |
+| ✅ | CRUD for at least two entities | `ListingController` and `WatchProfileController` | Niklas |
+| ✅ | Correct use of GET, POST, PUT, DELETE | Endpoints in `api-contract.md` | Niklas |
+| ✅ | Bad data answers `400`, not a crash | Validation attributes, area check, `PostgresException` caught | Niklas |
 
 ## Frontend (Angular)
 
 | Done | Requirement | Covered by | Owner |
 |---|---|---|---|
-| ☐ | At least four components | Suggested: `listing-list`, `listing-form`, `watch-profile-list`, `watch-profile-form`, `match-list` | Rose and Niklas |
-| ☐ | Services that call the backend | `ListingService`, `WatchProfileService`, `MatchService` | Rose and Niklas |
-| ☐ | A form with two-way data binding | `watch-profile-form` (`[(ngModel)]` on area, max rent, min rooms) | Rose and Niklas |
-| ☐ | Basic validation on form fields | Max rent above 0, rooms 1 to 6, area and provider required (see "Allowed values" in `api-contract.md`) | Rose and Niklas |
+| ✅ | At least four components | `listing-list`, `listing-detail`, `watch-profile-list`, `watch-profile-form`, `match-list` | Rose |
+| ✅ | Services that call the backend | `ListingService`, `WatchProfileService`, `MatchService`, `ProviderService` | Rose |
+| ✅ | A form with two-way data binding | `watch-profile-form` (`[(ngModel)]` on area, provider, max rent, min rooms) | Rose |
+| ✅ | Basic validation on form fields | Max rent above 0, rooms 1 to 6, area and provider required; Save disabled until valid | Rose |
 
-## Scraper (our extra)
+## Future work (not part of the submission)
 
-| Done | Requirement | Covered by | Owner |
+| Done | Item | Covered by | Owner |
 |---|---|---|---|
-| ☐ | Save query that inserts new and updates known listings | `database/save_listing.sql` (pull request #5) | Elliott |
-| ☐ | C# console app that reads Kereby and saves listings | `scraper/` | Elliott |
+| ✅ | Save query that inserts new and updates known listings, ready for a scraper | `database/save_listing.sql` | Elliott |
+| ☐ | Scraper that reads Kereby's live listings | Not built: listings come from `seed.sql` | |
 
 ## Report (max 10 pages + 5-page appendix)
 
