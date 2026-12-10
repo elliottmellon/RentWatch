@@ -1,0 +1,65 @@
+<h2>{{ title() }}</h2>
+
+<form #profileForm="ngForm" (ngSubmit)="save()" class="card">
+
+  <label>
+    Area
+    <select name="area" [(ngModel)]="profile.area" #area="ngModel" required>
+      <option value="" disabled>Choose an area</option>
+      @for (a of areas; track a) {
+        <option [value]="a">{{ a }}</option>
+      }
+    </select>
+  </label>
+  @if (area.invalid && area.touched) {
+    <span class="error">Choose an area</span>
+  }
+
+  <label>
+    Provider
+    <select name="providerId" [(ngModel)]="profile.providerId" #provider="ngModel" required>
+      <option [ngValue]="null" disabled>Choose a provider</option>
+      @for (p of providers(); track p.id) {
+        <option [ngValue]="p.id">{{ p.name }}</option>
+      }
+    </select>
+  </label>
+  @if (provider.invalid && provider.touched) {
+    <span class="error">Choose a provider</span>
+  }
+
+  <label>
+    Max rent (kr/month)
+    <input type="number" name="maxRent" [(ngModel)]="profile.maxRent"
+           #maxRent="ngModel" required min="1">
+  </label>
+  @if (maxRent.invalid && maxRent.touched) {
+    <span class="error">Enter a rent above 0</span>
+  }
+
+  <label>
+    Minimum rooms
+    <input type="number" name="minRooms" [(ngModel)]="profile.minRooms"
+           #minRooms="ngModel" required min="1" max="6">
+  </label>
+  @if (minRooms.invalid && minRooms.touched) {
+    <span class="error">Rooms must be between 1 and 6</span>
+  }
+
+  @if (profile.area && profile.maxRent) {
+    <p class="preview">
+      You'll be alerted about flats in <strong>{{ profile.area }}</strong>
+      under <strong>{{ profile.maxRent }} kr</strong>
+      with at least <strong>{{ profile.minRooms }}</strong> rooms.
+    </p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  <div class="actions">
+    <button type="submit" [disabled]="profileForm.invalid">Save</button>
+    <a routerLink="/profiles">Cancel</a>
+  </div>
+</form>
