@@ -11,4 +11,8 @@ export class ListingService {
   getListings(): Observable<Listing[]> {
     return this.http.get<Listing[]>(this.apiUrl);
   }
+
+  getById(id: number): Observable<Listing> {
+    return this.http.get<Listing>(`${this.apiUrl}/${id}`);
+  }
 }

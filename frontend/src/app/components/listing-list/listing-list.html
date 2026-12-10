@@ -2,7 +2,7 @@
 
 <div class="grid">
   @for (listing of listings(); track listing.id) {
-    <div class="card">
+    <a class="card" [routerLink]="['/listings', listing.id]">
       <span [class]="'status ' + listing.status">{{ listing.status }}</span>
       <h3>{{ listing.address }}</h3>
       <p class="area">{{ listing.area }} · {{ listing.providerName }}</p>
@@ -11,6 +11,6 @@
         @if (listing.sizeM2) { · {{ listing.sizeM2 }} m² }
       </p>
       <p class="rent">{{ listing.rent | number }} kr/month</p>
-    </div>
+        </a>
   }
 </div>

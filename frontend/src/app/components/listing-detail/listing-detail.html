@@ -1,0 +1,38 @@
+<a routerLink="/listings" class="back">← Back to listings</a>
+
+@if (listing(); as l) {
+  <div class="detail">
+    <span [class]="'status ' + l.status">{{ l.status }}</span>
+    <h2>{{ l.address }}</h2>
+    <p class="area">{{ l.area }} · {{ l.providerName }}</p>
+
+    <p class="rent">{{ l.rent | number }} kr/month</p>
+
+    <dl>
+      <dt>Rooms</dt>
+      <dd>{{ l.rooms }}</dd>
+
+      @if (l.sizeM2) {
+        <dt>Size</dt>
+        <dd>{{ l.sizeM2 }} m²</dd>
+
+        <dt>Price per m²</dt>
+        <dd>{{ l.rent / l.sizeM2 | number:'1.0-0' }} kr</dd>
+      }
+
+      <dt>First seen</dt>
+      <dd>{{ l.postedAt | date:'d MMMM y' }}</dd>
+
+      <dt>Landlord's reference</dt>
+      <dd>{{ l.externalId }}</dd>
+    </dl>
+
+    @if (l.url) {
+      <a class="button" [href]="l.url" target="_blank">View on {{ l.providerName }} →</a>
+    }
+  </div>
+} @else if (notFound()) {
+  <p>We couldn't find that listing.</p>
+} @else {
+  <p>Loading…</p>
+}
