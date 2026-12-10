@@ -141,6 +141,6 @@ SELECT id, name, base_url FROM provider ORDER BY name;
 SELECT id, name, email FROM app_user ORDER BY name;
 ```
 
-## Scraper
+## Future scraper
 
-The scraper saves listings with `database/save_listing.sql`. The API does not use it.
+`database/save_listing.sql` is prepared for a future scraper: it inserts a new listing or updates a known one. The API does not use it.
