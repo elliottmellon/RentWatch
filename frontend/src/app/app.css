@@ -53,6 +53,28 @@ nav {
   margin: 24px 0 28px;
 }
 
+.matches-link {
+  position: relative;
+}
+
+/* Red count badge on "My matches", in the style of a phone app icon */
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #e0582c;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 0 0 2px white;
+}
+
 nav a {
   padding: 8px 14px;
   border-radius: 8px;
