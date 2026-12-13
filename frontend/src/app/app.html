@@ -8,14 +8,19 @@
     </svg>
     <div>
       <h1><span class="rent">Rent</span><span class="watch">Watch</span></h1>
-      <div class="tagline">Rental alerts for Copenhagen</div>
+      <div class="tagline">Rental matches for Copenhagen</div>
     </div>
   </a>
 
   <nav>
     <a routerLink="/listings" routerLinkActive="active">Listings</a>
     <a routerLink="/profiles" routerLinkActive="active">My watch profiles</a>
-    <a routerLink="/matches" routerLinkActive="active">My matches</a>
+    <a routerLink="/matches" routerLinkActive="active" class="matches-link">
+      My matches
+      @if (matchCount() > 0) {
+        <span class="badge" [attr.aria-label]="matchCount() + ' matches'">{{ matchCount() }}</span>
+      }
+    </a>
   </nav>
 </header>
 
