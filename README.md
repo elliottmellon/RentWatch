@@ -4,7 +4,7 @@ RentWatch lets students save rental search alerts and track matching Copenhagen 
 
 ## Diagrams
 
-- [Overview](docs/overview.md): how the scraper, database, API and frontend fit together
+- [Overview](docs/overview.md): how the database, API and frontend fit together
 - [E-R diagram](docs/er-diagram.md): the database tables and how they relate
 - [Docs folder](docs/README.md): start here for the API contract, backend SQL and requirements checklist
 
@@ -13,9 +13,8 @@ RentWatch lets students save rental search alerts and track matching Copenhagen 
 | Folder      | What it holds                         | Owner   |
 |-------------|---------------------------------------|---------|
 | `database/` | `schema.sql` (tables), `seed.sql` (test data) | Elliott |
-| `scraper/`  | Kereby scraper, C# console app (planned) | Elliott |
-| `backend/`  | C# Web API (Npgsql)                   | Rose and Niklas |
-| `frontend/` | Angular app                           | Rose and Niklas |
+| `backend/`  | C# Web API (Npgsql)                   | Niklas  |
+| `frontend/` | Angular app                           | Rose    |
 | `docs/`     | Report material, diagrams             | All     |
 
 ## Run it on a fresh laptop
